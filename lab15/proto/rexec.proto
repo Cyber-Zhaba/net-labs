@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package rexec;
+
+option go_package = "lab15/proto;rexec";
+
+message RunRequest {
+  string password = 1;
+  string command  = 2;
+}
+
+message RunReply {
+  string output = 1;
+}
+
+service RemoteExec {
+  rpc Run (RunRequest) returns (RunReply);
+}

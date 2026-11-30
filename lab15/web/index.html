@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лаба 15</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<script>
+
+let socket = new WebSocket("ws://82.115.222.33:8008");
+
+socket.onopen = function(e) {
+  document.getElementById("run").disabled = false;
+};
+
+socket.onmessage = function(event) {
+  document.getElementById("output").textContent += event.data + "\n";
+  document.getElementById("run").removeAttribute("aria-busy");
+  document.getElementById("run").disabled = false;
+};
+
+socket.onclose = function(event) {
+  document.getElementById("run").disabled = true;
+};
+
+socket.onerror = function(error) {
+  alert(`[error] ${error.message}`);
+};
+
+function send(e) {
+  e.preventDefault();
+  let cmd = document.getElementById("cmd").value;
+  document.getElementById("output").textContent += "$ " + cmd + "\n";
+  document.getElementById("run").setAttribute("aria-busy", "true");
+  document.getElementById("run").disabled = true;
+  socket.send(cmd);
+}
+
+</script>
+</head>
+<body>
+<main class="container">
+<h1>Лаба 15</h1>
+<form onsubmit="send(event)">
+  <fieldset role="group">
+    <input id="cmd" placeholder="команда" autofocus>
+    <button id="run" disabled>Выполнить</button>
+  </fieldset>
+</form>
+<pre id="output"></pre>
+</main>
+</body>
+</html>
