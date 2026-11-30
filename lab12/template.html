@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>{{.Greeting}}</title>
+</head>
+<body>
+<h1>{{.Greeting}}</h1>
+<p>Это письмо отправлено через SMTP Яндекса из Go.</p>
+{{if .HasImage}}
+<p><img src="cid:{{.ImageCID}}" alt="Биббоб" width="480"></p>
+{{end}}
+<hr>
+</body>
+</html>
