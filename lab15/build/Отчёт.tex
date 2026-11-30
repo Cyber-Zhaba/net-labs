@@ -1,0 +1,515 @@
+\documentclass[a4paper, 14pt]{extarticle}
+\usepackage{geometry}
+\geometry{a4paper,tmargin=2cm,bmargin=2cm,lmargin=3cm,rmargin=1.5cm}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+\usepackage[english, main=russian]{babel}
+\usepackage{textcomp}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\graphicspath{ {./} {./images/} }
+\usepackage{float}
+\usepackage[section]{placeins}
+% Значения по умолчанию требуют, чтобы текст занимал не меньше 80 % страницы,
+% а иллюстрация внизу — не больше 30 %. Из-за этого крупный рисунок не
+% помещался на своей странице и уезжал, оставляя её наполовину пустой.
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\usepackage{wrapfig}
+% \sloppy не используется намеренно: он снимает штраф за разреженные строки
+% целиком, и абзац с длинным неразрывным словом разгоняется пробелами вдвое
+% шире нормальных. \emergencystretch включается только там, где иначе строка
+% вышла бы за поле.
+\setlength{\emergencystretch}{3em}
+\clubpenalty=10000
+\widowpenalty=10000
+\usepackage{enumitem}
+\setlist[enumerate,1]{label=\arabic*., leftmargin=1.25cm, itemsep=0pt, parsep=0pt}
+\setlist[itemize]{label={---}, leftmargin=1.25cm, itemsep=0pt, parsep=0pt}
+\usepackage{caption}
+\usepackage{hyperref}
+\hypersetup {unicode=true}
+\DeclareCaptionLabelSeparator*{emdash}{~--- }
+\captionsetup[figure]{labelsep=emdash,font=onehalfspacing,position=bottom,name=Рисунок}
+\captionsetup[table]{labelsep=emdash,font=onehalfspacing,position=top,name=Таблица,singlelinecheck=false,justification=raggedright}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Палитра подсветки. Тона различаются не только цветом, но и светлотой,
+% поэтому листинг остаётся читаемым и на чёрно-белой печати.
+\definecolor{lstkeyword}{RGB}{0,0,139}
+\definecolor{lststring}{RGB}{139,0,0}
+\definecolor{lstlineno}{RGB}{130,130,130}
+
+% Встроенный диалект C++ в listings старше стандарта: auto, nullptr, override
+% и прочее он не знает. Расширяем его, а не подменяем, чтобы сохранить разбор
+% строк, комментариев и препроцессора.
+\lstdefinelanguage[modern]{C++}[ISO]{C++}{%
+  morekeywords={%
+    auto,nullptr,constexpr,consteval,constinit,noexcept,override,final,%
+    decltype,static_assert,thread_local,alignas,alignof,concept,requires,%
+    co_await,co_yield,co_return,import,module,%
+    Q_OBJECT,Q_SLOTS,Q_SIGNALS,Q_PROPERTY,signals,slots,emit%
+  }%
+}
+
+\lstset{
+  basicstyle=\ttfamily\small\setstretch{1.0},
+  keywordstyle=\bfseries\color{lstkeyword},
+  % Комментарии не выделяются ни цветом, ни начертанием. listings применяет
+  % стиль только к символам своего алфавита, кириллица в него не входит:
+  % цветной commentstyle красит в смешанном комментарии одну латиницу, и текст
+  % рябит двумя цветами. extendedchars=true включает кириллицу в алфавит, но
+  % при этом теряет пробелы между русскими словами, а alsoletter с кириллицей
+  % не собирается вовсе. Однородный комментарий лучше пёстрого.
+  commentstyle=,
+  stringstyle=\color{lststring},
+  numberstyle=\scriptsize\color{lstlineno},
+  identifierstyle=,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=t,
+  inputencoding=utf8,
+  frame=single,
+  keepspaces=true,
+  numbers=left,
+  numbersep=7pt,
+  aboveskip=0.7\baselineskip,
+  belowskip=0.4\baselineskip,
+  postbreak=\mbox{\textcolor{lstlineno}{$\hookrightarrow$}\space},
+  xleftmargin=25pt,
+  xrightmargin=25pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  stepnumber=1,
+  tabsize=2,
+}
+\renewcommand{\lstlistingname}{Листинг}
+\captionsetup[lstlisting]{labelsep=emdash,font=onehalfspacing,position=top,singlelinecheck=false,justification=raggedright}
+\usepackage{amsthm,amsfonts,amsmath,amssymb,amscd}
+\usepackage{mathtools}
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
+\usepackage[perpage]{footmisc}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\titleformat{\section}{\fontsize{14pt}{18pt}\selectfont\bfseries}{}{0em}{\thesection. }
+\titleformat{\subsection}{\fontsize{14pt}{18pt}\selectfont\bfseries}{}{0em}{\thesubsection. }
+\titleformat{\subsubsection}{\fontsize{14pt}{18pt}\selectfont\bfseries}{}{0em}{\thesubsubsection. }
+\titlespacing*{\section}{1.25cm}{1ex plus 0.3ex minus 0.2ex}{0.6ex plus 0.2ex minus 0.1ex}
+\titlespacing*{\subsection}{1.25cm}{1ex plus 0.3ex minus 0.2ex}{0.6ex plus 0.2ex minus 0.1ex}
+\titlespacing*{\subsubsection}{1.25cm}{1ex plus 0.3ex minus 0.2ex}{0.6ex plus 0.2ex minus 0.1ex}
+\usepackage{tocloft}
+\addto\captionsrussian{%
+  \renewcommand{\contentsname}{СОДЕРЖАНИЕ}%
+}
+\renewcommand{\cfttoctitlefont}{\hfill\fontsize{14pt}{18pt}\selectfont\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill\null}
+\setlength{\cftbeforesecskip}{0pt}
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsubsecaftersnum}{.}
+\renewcommand{\cftsubsubsecaftersnum}{.}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftdotsep}{1}
+\cftsetpnumwidth{0.7em}
+\cftsetrmarg{1em}
+\renewcommand{\cftsecfont}{\mdseries}
+\renewcommand{\cftsecpagefont}{\mdseries}
+\renewcommand{\cftsubsecfont}{\mdseries}
+\renewcommand{\cftsubsubsecfont}{\mdseries}
+% Ширина поля номера в оглавлении измеряется по шрифту, а не задаётся
+% константой: при фиксированных 1.5em номер 2.10. не помещается и печатается
+% поверх названия главы, а у остальных пропадает пробел после точки.
+\setlength{\cftsecindent}{0em}
+\setlength{\cftsubsecindent}{0em}
+\setlength{\cftsubsubsecindent}{0em}
+\settowidth{\cftsecnumwidth}{\cftsecfont 9.\enspace}
+\settowidth{\cftsubsecnumwidth}{\cftsubsecfont 9.99.\enspace}
+\settowidth{\cftsubsubsecnumwidth}{\cftsubsubsecfont 9.99.99.\enspace}
+
+\newcommand{\sigline}[3][4cm]{%
+  \begin{tabular}[t]{@{}c@{}}%
+    \makebox[#1][c]{\strut #2} \\[-1em]%
+    \rule{#1}{0.4pt} \\[-1em]%
+    {\scriptsize #3}%
+  \end{tabular}%
+}
+
+% Ширины шапки титульного листа. Колонка эмблемы задаётся явно, ширина
+% текстовой части — остаток от текстового поля за вычетом рамки и отбивок,
+% поэтому шапка не может вылезти за рамку при смене полей страницы.
+\newlength{\ptpemblemwidth}
+\newlength{\ptpheadwidth}
+\newlength{\ptpheadpad}
+\setlength{\ptpemblemwidth}{0.14\textwidth}
+\setlength{\ptpheadpad}{4pt}
+\setlength{\ptpheadwidth}{%
+  \dimexpr\textwidth-\ptpemblemwidth-4\ptpheadpad-3\arrayrulewidth\relax}
+
+\newcommand{\ptpfieldw}[4][4.5cm]{%
+  \par\noindent
+  \makebox[#1][l]{#2}%
+  \begin{tabular}[t]{@{}c@{}}%
+    \makebox[#4][c]{#3} \\[-1.05em]%
+    \rule{#4}{0.4pt}%
+  \end{tabular}\par}
+
+\newcommand{\ptpfield}[3][4.5cm]{%
+  \ptpfieldw[#1]{#2}{#3}{\dimexpr\textwidth-#1\relax}}
+
+\newcommand{\ptpfieldnote}[4][4.5cm]{%
+  \ptpfield[#1]{#2}{#3}%
+  \par\vspace{-0.45em}%
+  % \noindent обязателен: иначе к строке подписи прибавляется абзацный отступ,
+  % и она ровно на \parindent выходит за правое поле.
+  \noindent\hspace*{#1}%
+  \makebox[\dimexpr\textwidth-#1\relax][c]{\footnotesize\itshape #4}\par}
+
+\newcommand{\ptpfieldpar}[3][4.5cm]{%
+  \par\noindent
+  \makebox[#1][l]{#2}%
+  \begin{tabular}[t]{@{}c@{}}%
+    \parbox{\dimexpr\textwidth-#1\relax}{\centering #3} \\[-0.55em]%
+    \rule{\dimexpr\textwidth-#1\relax}{0.4pt}%
+  \end{tabular}\par}
+
+% Блок подписи: метка слева, две подписи прижаты к правому полю.
+% Через tabularx с колонкой X это не работало — при длинной метке
+% («Руководитель практики от кафедры») колонка схлопывалась, и подписи
+% уезжали за правое поле. Здесь ширина подписей фиксирована, а \hfill
+% забирает остаток, поэтому правые края блоков всегда совпадают.
+\newcommand{\ptpsig}[3]{%
+  \par\noindent
+  #1\hfill
+  \sigline[3.8cm]{}{\itshape подпись, дата}%
+  \hspace{0.5cm}%
+  \sigline[3.8cm]{#2}{\itshape #3}\par}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\newpage
+
+% --- Шапка ---
+\vspace*{-60pt}
+\hspace{-65pt}
+\begin{minipage}{0.3\textwidth}
+\hspace*{-20pt}\centering
+\includegraphics[width=\textwidth]{emblem}
+\end{minipage}
+\begin{minipage}{0.67\textwidth}\small \textbf{\vspace*{-0.7ex}
+\hspace*{-6pt}\centerline{Министерство науки и высшего образования Российской Федерации}
+\vspace*{-0.7ex}
+\centerline{Федеральное государственное бюджетное образовательное учреждение }
+\vspace*{-0.7ex}
+\centerline{высшего образования}
+\vspace*{-0.7ex}
+\centerline{<<Московский государственный технический университет}
+\vspace*{-0.7ex}
+\centerline{имени Н.Э. Баумана>>}
+\vspace*{-0.7ex}
+\centerline{(национальный исследовательский университет}
+\vspace*{-0.7ex}
+\centerline{(МГТУ им. Н.Э. Баумана}}\end{minipage}
+
+% --- Полосы ---
+\vspace{-25pt}
+\hspace{-35pt}\rule{\textwidth}{2.3pt}
+
+\vspace*{-20.3pt}
+\hspace{-35pt}\rule{\textwidth}{0.4pt}
+
+% --- Факультет и кафедра ---
+\vspace{1.5ex}
+\hspace{-35pt} \noindent \small ФАКУЛЬТЕТ\hspace{80pt} «Информатика и системы управления»
+
+\vspace*{-16pt}
+\hspace{47pt}\rule{0.83\textwidth}{0.4pt}
+
+\vspace{0.5ex}
+\hspace{-35pt} \noindent \small КАФЕДРА\hspace{50pt} «Теоретическая информатика и компьютерные технологии»
+
+\vspace*{-16pt}
+\hspace{30pt}\rule{0.866\textwidth}{0.4pt}
+
+% --- Название работы ---
+\vspace{6em}
+
+\begin{center}
+\Large {\bf Отчёт по лабораторной работе № 15} \\
+\large «Удалённое выполнение команд из браузера через WebSocket»
+\end{center}\normalsize
+
+% --- Подписи (tabularx) ---
+\vfill
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}l X c c@{}}
+    Студент \quad \sigline[2.5cm]{ИУ9-32Б}{(Группа)} & & \sigline{}{(Подпись, дата)} & \sigline{А. С. Булдаков}{(И.О. Фамилия)} \\ [1.5cm]
+    Преподаватель & & \sigline{}{(Подпись, дата)} & \sigline{Д. П. Посевин}{(И.О. Фамилия)} \\
+\end{tabularx}
+
+% --- Год ---
+\begin{center}
+\textsl{2026 г.}
+\end{center}
+
+\end{titlepage}
+
+\setcounter{page}{2}
+
+\section{Цель работы}
+
+Разработать систему удалённого выполнения команд из браузера. Веб"=страница на HTML и JavaScript подключается по WebSocket к прокси на VDS1. Прокси передаёт команду на VDS2 по собственному протоколу удалённого выполнения на основе gRPC вместе с паролем. VDS2 проверяет пароль, выполняет команду и возвращает её вывод, который прокси отправляет на страницу целиком одним сообщением.
+
+Требования:
+
+\begin{enumerate}
+  \item Страница без фреймворков, адрес прокси задан в коде.
+  \item Команды не задаются в коде: выполняется любая введённая строка.
+  \item Вывод возвращается одним сообщением после завершения команды, например \texttt{\small ping -c 4 google.com}.
+  \item Бесконечные и интерактивные команды не рассматриваются, эмулятор терминала не используется.
+  \item Состояние между командами не сохраняется.
+\end{enumerate}
+
+\begin{table}[htb]
+    \caption{Узлы системы}
+    \centering
+\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|l|}
+\hline
+Узел & Адрес & Программа & Порт \\
+\hline
+VDS1 & 82.\allowbreak 115.\allowbreak 222.\allowbreak 33 & \texttt{\small proxy} & 8008 \\
+\hline
+VDS2 & 82.\allowbreak 115.\allowbreak 222.\allowbreak 32 & \texttt{\small agent} & 8008 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Листинги}
+
+Исходный код системы приведён в листингах 1–6:
+
+\begin{itemize}
+  \item листинг 1 — протокол удалённого выполнения: метод \texttt{\small Run} принимает пароль и команду и возвращает вывод, код на Go генерируется командой \texttt{\small make proto};
+  \item листинг 2 — агент на VDS2: проверяет пароль, выполняет команду через \texttt{\small sh -c} и возвращает stdout и stderr одним ответом;
+  \item листинги 3 и 4 — прокси на VDS1: принимает WebSocket-подключения с любым \texttt{\small Origin}, так как страница открыта как локальный файл, передаёт каждое сообщение агенту как команду и отправляет ответ на страницу одним сообщением;
+  \item листинг 5 — сценарий веб"=страницы, построенной на основе HTML-клиента WebSocket из лабораторной работы № 0;
+  \item листинг 6 — Makefile: генерация кода, сборка и запуск на серверах в сессиях tmux.
+\end{itemize}
+
+\begin{lstlisting}[caption={Описание протокола rexec.proto},float=htbp]
+syntax = "proto3";
+
+package rexec;
+
+option go_package = "lab15/proto;rexec";
+
+message RunRequest {
+  string password = 1;
+  string command  = 2;
+}
+
+message RunReply {
+  string output = 1;
+}
+
+service RemoteExec {
+  rpc Run (RunRequest) returns (RunReply);
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Агент cmd/agent/main.go},float=htbp]
+package main
+
+import (
+	"context"
+	"log"
+	"net"
+	"os/exec"
+
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+
+	"lab15/proto"
+)
+
+type server struct {
+	rexec.UnimplementedRemoteExecServer
+	password string
+}
+
+func (s *server) Run(ctx context.Context, req *rexec.RunRequest) (*rexec.RunReply, error) {
+	if req.GetPassword() != s.password {
+		return nil, status.Error(codes.PermissionDenied, "неверный пароль")
+	}
+
+	out, _ := exec.CommandContext(ctx, "sh", "-c", req.GetCommand()).CombinedOutput()
+	return &rexec.RunReply{Output: string(out)}, nil
+}
+
+func main() {
+	listen := ":8008"
+	password := "bibbob"
+
+	lis, err := net.Listen("tcp", listen)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	s := grpc.NewServer()
+	rexec.RegisterRemoteExecServer(s, &server{password: password})
+	log.Printf("сервер слушает %s", listen)
+	log.Fatal(s.Serve(lis))
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Прокси cmd/proxy/main.go: инициализация},float=htbp]
+package main
+
+import (
+	"log"
+	"net/http"
+
+	"github.com/gorilla/websocket"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/status"
+
+	"lab15/proto"
+)
+
+func main() {
+	listen := ":8008"
+	agent := "82.115.222.32:8008"
+	password := "bibbob"
+
+	conn, err := grpc.NewClient(agent, grpc.WithTransportCredentials(insecure.NewCredentials()))
+	if err != nil {
+		log.Fatal(err)
+	}
+	client := rexec.NewRemoteExecClient(conn)
+
+	upgrader := websocket.Upgrader{CheckOrigin: func(*http.Request) bool { return true }}
+
+	// обработчик WebSocket — листинг 4
+
+	log.Printf("сервер слушает %s", listen)
+	log.Fatal(http.ListenAndServe(listen, nil))
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Прокси cmd/proxy/main.go: обработчик WebSocket},float=htbp]
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		ws, err := upgrader.Upgrade(w, r, nil)
+		if err != nil {
+			return
+		}
+		defer func() { _ = ws.Close() }()
+
+		for {
+			_, cmd, err := ws.ReadMessage()
+			if err != nil {
+				return
+			}
+			reply, err := client.Run(r.Context(), &rexec.RunRequest{Password: password, Command: string(cmd)})
+			out := reply.GetOutput()
+			if err != nil {
+				out = status.Convert(err).Message()
+			}
+			if err := ws.WriteMessage(websocket.TextMessage, []byte(out)); err != nil {
+				return
+			}
+		}
+	})
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Сценарий веб-страницы web/index.html},float=htbp]
+let socket = new WebSocket("ws://82.115.222.33:8008");
+
+socket.onopen = function(e) {
+  document.getElementById("run").disabled = false;
+};
+
+socket.onmessage = function(event) {
+  document.getElementById("output").textContent += event.data + "\n";
+  document.getElementById("run").removeAttribute("aria-busy");
+  document.getElementById("run").disabled = false;
+};
+
+socket.onclose = function(event) {
+  document.getElementById("run").disabled = true;
+};
+
+socket.onerror = function(error) {
+  alert(`[error] ${error.message}`);
+};
+
+function send(e) {
+  e.preventDefault();
+  let cmd = document.getElementById("cmd").value;
+  document.getElementById("output").textContent += "$ " + cmd + "\n";
+  document.getElementById("run").setAttribute("aria-busy", "true");
+  document.getElementById("run").disabled = true;
+  socket.send(cmd);
+}
+\end{lstlisting}
+
+\begin{lstlisting}[language={make},caption={Makefile},float=htbp]
+GOBIN_DIR := $(shell go env GOPATH)/bin
+export PATH := $(GOBIN_DIR):$(PATH)
+
+VDS1 := root@82.115.222.33
+VDS2 := root@82.115.222.32
+
+.PHONY: proto fmt fix build deploy
+
+proto:
+	protoc --go_out=. --go_opt=paths=source_relative \
+	       --go-grpc_out=. --go-grpc_opt=paths=source_relative \
+	       proto/rexec.proto
+
+fmt:
+	golangci-lint fmt
+
+fix: fmt
+	golangci-lint run --fix ./...
+
+build:
+	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o bin/agent ./cmd/agent
+	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o bin/proxy ./cmd/proxy
+
+deploy: build
+	ssh $(VDS2) 'tmux kill-session -t lab15 2>/dev/null; mkdir -p lab15'
+	scp bin/agent $(VDS2):lab15/
+	ssh $(VDS2) 'tmux new -d -s lab15 "cd lab15 && ./agent; read"'
+	ssh $(VDS1) 'tmux kill-session -t lab15 2>/dev/null; mkdir -p lab15'
+	scp bin/proxy $(VDS1):lab15/
+	ssh $(VDS1) 'tmux new -d -s lab15 "cd lab15 && ./proxy; read"'
+\end{lstlisting}
+
+\section{Результат работы}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.8\textwidth]{\detokenize{img/demo.png}}
+    \caption{Веб-страница после выполнения команд на VDS2}
+\end{figure}
+
+\end{document}
