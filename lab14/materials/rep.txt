@@ -1,0 +1,178 @@
+======== replies to 78
+### 874 11-20 12:27 murvrtt media=MessageMediaDocument file=2026-11-20 15-18-19.mp4 mime=video/mp4 dur=38.6
+Коваль Егор ИУ9-31Б ftp
+
+### 875 11-20 12:27 arrrishanya media=MessageMediaDocument file=2026-11-20 15-21-47.mov mime=video/quicktime dur=72.883333
+Исакова Арина ИУ9-31Б бэк
+
+### 877 11-20 12:46 tmgvam media=MessageMediaDocument file=15-40.mp4 mime=video/mp4 dur=23.783332824707
+Тумгоев ИУ9-31Б ftp
+
+### 879 11-20 14:07 ultra_tiger1 media=MessageMediaDocument file=Запись экрана от 2026-11-20 15-59-43.mp4 mime=video/mp4 dur=12.855
+Цой Кирилл ИУ9-32б
+
+### 880 11-20 14:15 danila_vlas media=MessageMediaDocument file=Запись экрана от 2026-11-20 17-07-25.mp4 mime=video/mp4 dur=60.879
+Власов Данила ИУ9-32Б
+
+### 881 11-20 14:29 timurgaif media=MessageMediaDocument file=None mime=video/mp4 dur=14.2
+
+
+### 882 11-20 14:29 timurgaif media= file= mime= dur=
+Гайфуллин Тимур ИУ9-31Б
+
+### 883 11-20 14:38 poemyweakns media=MessageMediaDocument file=None mime=video/mp4 dur=155.117
+Шкрум Софья ИУ9-32Б консольная + веб
+
+### 884 11-20 14:38 poemyweakns media=MessageMediaDocument file=None mime=video/mp4 dur=100.684
+
+
+### 885 11-20 14:40 Gr_Oboba media=MessageMediaDocument file=-7392863330385474561.mp4 mime=video/mp4 dur=35.034
+Белянин Григорий ИУ9-31Б ftp
+
+### 886 11-20 14:43 NMmikas media=MessageMediaDocument file=2026-11-20 15-47-12.mp4 mime=video/mp4 dur=22.434
+Мартынов Аким ИУ9-32Б
+
+### 887 11-20 14:52 arrrishanya media=MessageMediaDocument file=5774612289419237171.mp4 mime=video/mp4 dur=48.034
+Исакова Арина ИУ9-31Б веб
+
+### 888 11-20 14:55 avaryr media=MessageMediaDocument file=-1915974794033973895.mp4 mime=video/mp4 dur=41.767
+Рождественская Варвара ИУ9-32Б консольная
+
+### 889 11-20 15:03 igorgladkovskii media=MessageMediaDocument file=2026-11-20 18-00-27.mp4 mime=video/mp4 dur=53.15
+Гладковский Игорь ИУ9-31Б Консоль+Веб
+
+### 890 11-20 15:05 mariaturovskaya media=MessageMediaDocument file=2026-11-20 18-02-38.mp4 mime=video/mp4 dur=49.299999237061
+Туровская Мария, ИУ9-31Б, веб
+
+### 891 11-20 15:07 superdimarik media=MessageMediaDocument file=progammulka.mp4 mime=video/mp4 dur=143.0
+Хорев Дмитрий, ИУ9-32Б консольная+веб, до 19
+
+### 892 11-20 15:13 NMmikas media=MessageMediaDocument file=2026-11-20 18-11-52.mp4 mime=video/mp4 dur=36.684
+Мартынов Аким ИУ9-32Б веб до 19
+
+### 893 11-20 15:24 nenesofiya media=MessageMediaDocument file=2026-11-20 18-07-42.mov mime=video/quicktime dur=66.283
+Непомнящих София ИУ9-31Б консоль+веб
+
+### 894 11-20 15:24 nenesofiya media=MessageMediaDocument file=2026-11-20 18-17-54.mov mime=video/quicktime dur=81.7
+
+
+### 895 11-20 15:26 L1mo0n media=MessageMediaDocument file=Запись экрана — 2026-11-20 в 18.20.51.mp4 mime=video/mp4 dur=66.558334350586
+Кудинов Руслан | ИУ9-31Б | Консольная версия до 19:00(6баллов)
+
+### 896 11-20 15:28 Georgy_Sm1901 media=MessageMediaWebPage file=None mime=image/jpeg dur=None
+https://dzen.ru/video/watch/6b0066b87f1b565ad2be7ad5
+Смирнов Георгий, ИУ9-31Б, ftp с консоли
+
+### 897 11-20 15:29 L1mo0n media=MessageMediaDocument file=Запись экрана — 2026-11-20 в 18.22.42.mp4 mime=video/mp4 dur=65.041664123535
+Кудинов Руслан | ИУ9-31Б | Веб версия до 19:00 (9баллов)
+
+### 898 11-20 15:29 TheLevner media=MessageMediaDocument file=2026-11-20 18-25-10.mp4 mime=video/mp4 dur=17.467
+Савин Александр ИУ9-31Б консоль
+
+### 899 11-20 15:30 Georgy_Sm1901 media=MessageMediaWebPage file=None mime=image/jpeg dur=None
+https://dzen.ru/video/watch/6b0066c5cb29e46e98639ea6
+Смирнов Георгий, ИУ9-31Б, ftp фронтент
+
+### 901 11-20 15:32 murvrtt media=MessageMediaDocument file=2026-11-20 18-26-42.mp4 mime=video/mp4 dur=53.266
+Коваль Егор Иу9-31б с фронтом ftp
+
+### 903 11-20 15:46 Gurgenor media=MessageMediaDocument file=2026-11-20 15-44-49.mp4 mime=video/mp4 dur=71.533
+Гургенидзе Александр, ИУ9-31Б, до лекции, бек
+
+### 904 11-20 15:46 Gurgenor media=MessageMediaDocument file=2026-11-20 18-38-20.mp4 mime=video/mp4 dur=183.133
+Гургенидзе Александр, ИУ9-31Б, фронт
+
+### 909 11-20 15:55 K3yd_0 media=MessageMediaDocument file=2026-11-20 18-40-35.mp4 mime=video/mp4 dur=31.784
+Терехин Егор ИУ9-32Б консоль+веб
+
+### 910 11-20 15:55 K3yd_0 media=MessageMediaDocument file=2026-11-20 18-48-40.mp4 mime=video/mp4 dur=40.634
+
+
+### 911 11-20 16:00 TheLevner media=MessageMediaDocument file=2026-11-20 18-51-57.mp4 mime=video/mp4 dur=35.466
+Савин Александр ИУ9-31Б фронт
+
+### 912 11-20 16:01 syrex0_0 media=MessageMediaDocument file=2026-11-20 18-58-51.mp4 mime=video/mp4 dur=None
+Жданов Антон ИУ9-32Б консоль+веб
+
+### 913 11-20 16:17 tmgvam media=MessageMediaDocument file=Запись экрана — 2026-11-20 в 19.16.01.mp4 mime=video/mp4 dur=29.110000610352
+Тумгоев ИУ9-31Б форма ftp
+
+### 914 11-20 16:26 arinaignatovskaya media=MessageMediaDocument file=21089056524870.mp4 mime=video/mp4 dur=30.162
+Игнатовская Арина ИУ9К-31Б консольная
+
+### 915 11-20 16:35 alabama1921 media=MessageMediaDocument file=-6361835846560680335.mp4 mime=video/mp4 dur=21.3
+Плиев Марат ИУ9-31Б
+
+### 916 11-20 16:35 tema_voronok media=MessageMediaDocument file=2026-11-20 19-33-08.mp4 mime=video/mp4 dur=24.467
+Воронков ИУ9-31Б бек+фронт
+
+### 917 11-20 16:35 tema_voronok media=MessageMediaDocument file=2026-11-20 19-34-12.mp4 mime=video/mp4 dur=42.834
+
+
+### 918 11-20 17:10 arinaignatovskaya media=MessageMediaDocument file=21090055883334.mp4 mime=video/mp4 dur=61.891
+Игнатовская Арина ИУ9К-31Б с фронтом
+
+### 919 11-20 17:39 Makarona33 media=MessageMediaDocument file=Запись экрана от 2026-11-20 20-26-11.mp4 mime=video/mp4 dur=29.248
+Ресслер Илья ИУ9К-31Б консоль+веб
+
+### 920 11-20 17:39 Makarona33 media=MessageMediaDocument file=Запись экрана от 2026-11-20 20-33-00.mp4 mime=video/mp4 dur=37.696
+
+
+### 921 11-20 17:45 alabama1921 media=MessageMediaDocument file=-4023812535770238676.mp4 mime=video/mp4 dur=45.9
+Плиев Марат ИУ9-31Б фронт
+
+### 922 11-20 17:54 wxtsd media=MessageMediaDocument file=2026-11-20 20-50-49.mp4 mime=video/mp4 dur=74.0
+Тюрюмин Владислав, ИУ9К-31Б, консоль+веб
+
+### 923 11-20 17:54 wxtsd media=MessageMediaDocument file=2026-11-20 20-46-22.mp4 mime=video/mp4 dur=28.366
+
+
+### 924 11-20 17:58 Алибек media=MessageMediaDocument file=2630542364887997310.mp4 mime=video/mp4 dur=73.6
+Бекузаров Алибек ИУ9К-31Б консоль
+
+### 927 11-20 18:13 lueqo media=MessageMediaDocument file=2026-11-20 20-54-31.mp4 mime=video/mp4 dur=35.633
+Гакаева Алина ИУ9К-31Б консоль+фронт
+
+### 928 11-20 18:13 lueqo media=MessageMediaDocument file=2026-11-20 20-55-43.mp4 mime=video/mp4 dur=41.3
+
+
+### 929 11-20 18:43 Cookie137 media=MessageMediaDocument file=2026-11-20 21-39-29.mp4 mime=video/mp4 dur=59.484
+Кравченко Егор ИУ9К-31Б, lab_ftp, консоль
+
+### 933 11-20 19:49 cumskyyy media=MessageMediaDocument file=Screen Recording 2026-11-20 at 10.47.33 PM.mp4 mime=video/mp4 dur=64.351669311523
+Синица Александр ИУ9К-31Б lab_ftp console+web
+
+### 934 11-20 20:16 popzinka media=MessageMediaDocument file=Запись экрана 2026-11-20 в 23.14.19.mp4 mime=video/mp4 dur=29.316
+Голубчиков Артём ИУ9К-31Б бэк
+
+### 935 11-20 20:23 Алибек media=MessageMediaDocument file=-7417478881435566693.mp4 mime=video/mp4 dur=70.634
+Бекузаров Алибек ИУ9К-31Б фронт
+
+### 936 11-20 20:41 egor1egor2 media=MessageMediaDocument file=2026-11-20 22-42-04.mp4 mime=video/mp4 dur=60.4
+Лукин Егор ИУ9К-31Б FTP : 1.консоль 2.веб_сервер + клиент
+
+### 937 11-20 20:41 egor1egor2 media=MessageMediaDocument file=2026-11-20 23-34-40.mp4 mime=video/mp4 dur=126.284
+
+
+### 940 11-20 20:48 Cookie137 media=MessageMediaDocument file=2026-11-20 23-45-53.mp4 mime=video/mp4 dur=79.884
+Кравченко Егор ИУ9К-31Б, lab_ftp, фронт
+
+### 943 11-21 16:13 popzinka media=MessageMediaDocument file=Запись экрана 2026-11-21 в 19.10.36.mp4 mime=video/mp4 dur=58.618
+Голубчиков Артём ИУ9К-31Б фронт
+
+### 944 11-21 18:41 MaximKitaichik media=MessageMediaDocument file=FTP.mp4 mime=video/mp4 dur=21.666667
+Китайчик Максим ИУ9К-31Б FTP : 1.консоль 2.веб_сервер
+
+### 945 11-21 18:41 MaximKitaichik media=MessageMediaDocument file=FTPweb.mp4 mime=video/mp4 dur=29.533333
+
+
+### 946 11-21 20:51 Rizhi21 media=MessageMediaDocument file=lab-ftp-xiaomi.mp4 mime=video/mp4 dur=29.091
+Воскобойников Всеволод ИУ9К-31Б lab_ftp консоль
+
+### 947 11-21 20:59 Rizhi21 media=MessageMediaDocument file=lab-ftp-xiaomi.mp4 mime=video/mp4 dur=36.349
+Воскобойников Всеволод ИУ9К-31Б lab_ftp web
+
+### 949 11-24 08:55 kattiers media=MessageMediaDocument file=2026-11-24 11-53-49.mp4 mime=video/mp4 dur=38.85
+Катя Шупикова ИУ9-31Б
+
+======== replies to 80

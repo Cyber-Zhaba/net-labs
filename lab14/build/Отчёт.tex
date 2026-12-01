@@ -1,0 +1,509 @@
+\documentclass[a4paper, 14pt]{extarticle}
+\usepackage{geometry}
+\geometry{a4paper,tmargin=2cm,bmargin=2cm,lmargin=3cm,rmargin=1.5cm}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+\usepackage[english, main=russian]{babel}
+\usepackage{textcomp}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\graphicspath{ {./} {./images/} }
+\usepackage{float}
+\usepackage[section]{placeins}
+% Значения по умолчанию требуют, чтобы текст занимал не меньше 80 % страницы,
+% а иллюстрация внизу — не больше 30 %. Из-за этого крупный рисунок не
+% помещался на своей странице и уезжал, оставляя её наполовину пустой.
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\usepackage{wrapfig}
+% \sloppy не используется намеренно: он снимает штраф за разреженные строки
+% целиком, и абзац с длинным неразрывным словом разгоняется пробелами вдвое
+% шире нормальных. \emergencystretch включается только там, где иначе строка
+% вышла бы за поле.
+\setlength{\emergencystretch}{3em}
+\clubpenalty=10000
+\widowpenalty=10000
+\usepackage{enumitem}
+\setlist[enumerate,1]{label=\arabic*., leftmargin=1.25cm, itemsep=0pt, parsep=0pt}
+\setlist[itemize]{label={---}, leftmargin=1.25cm, itemsep=0pt, parsep=0pt}
+\usepackage{caption}
+\usepackage{hyperref}
+\hypersetup {unicode=true}
+\DeclareCaptionLabelSeparator*{emdash}{~--- }
+\captionsetup[figure]{labelsep=emdash,font=onehalfspacing,position=bottom,name=Рисунок}
+\captionsetup[table]{labelsep=emdash,font=onehalfspacing,position=top,name=Таблица,singlelinecheck=false,justification=raggedright}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Палитра подсветки. Тона различаются не только цветом, но и светлотой,
+% поэтому листинг остаётся читаемым и на чёрно-белой печати.
+\definecolor{lstkeyword}{RGB}{0,0,139}
+\definecolor{lststring}{RGB}{139,0,0}
+\definecolor{lstlineno}{RGB}{130,130,130}
+
+% Встроенный диалект C++ в listings старше стандарта: auto, nullptr, override
+% и прочее он не знает. Расширяем его, а не подменяем, чтобы сохранить разбор
+% строк, комментариев и препроцессора.
+\lstdefinelanguage[modern]{C++}[ISO]{C++}{%
+  morekeywords={%
+    auto,nullptr,constexpr,consteval,constinit,noexcept,override,final,%
+    decltype,static_assert,thread_local,alignas,alignof,concept,requires,%
+    co_await,co_yield,co_return,import,module,%
+    Q_OBJECT,Q_SLOTS,Q_SIGNALS,Q_PROPERTY,signals,slots,emit%
+  }%
+}
+
+\lstset{
+  basicstyle=\ttfamily\small\setstretch{1.0},
+  keywordstyle=\bfseries\color{lstkeyword},
+  % Комментарии не выделяются ни цветом, ни начертанием. listings применяет
+  % стиль только к символам своего алфавита, кириллица в него не входит:
+  % цветной commentstyle красит в смешанном комментарии одну латиницу, и текст
+  % рябит двумя цветами. extendedchars=true включает кириллицу в алфавит, но
+  % при этом теряет пробелы между русскими словами, а alsoletter с кириллицей
+  % не собирается вовсе. Однородный комментарий лучше пёстрого.
+  commentstyle=,
+  stringstyle=\color{lststring},
+  numberstyle=\scriptsize\color{lstlineno},
+  identifierstyle=,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=t,
+  inputencoding=utf8,
+  frame=single,
+  keepspaces=true,
+  numbers=left,
+  numbersep=7pt,
+  aboveskip=0.7\baselineskip,
+  belowskip=0.4\baselineskip,
+  postbreak=\mbox{\textcolor{lstlineno}{$\hookrightarrow$}\space},
+  xleftmargin=25pt,
+  xrightmargin=25pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  stepnumber=1,
+  tabsize=2,
+}
+\renewcommand{\lstlistingname}{Листинг}
+\captionsetup[lstlisting]{labelsep=emdash,font=onehalfspacing,position=top,singlelinecheck=false,justification=raggedright}
+\usepackage{amsthm,amsfonts,amsmath,amssymb,amscd}
+\usepackage{mathtools}
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
+\usepackage[perpage]{footmisc}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\titleformat{\section}{\fontsize{14pt}{18pt}\selectfont\bfseries}{}{0em}{\thesection. }
+\titleformat{\subsection}{\fontsize{14pt}{18pt}\selectfont\bfseries}{}{0em}{\thesubsection. }
+\titleformat{\subsubsection}{\fontsize{14pt}{18pt}\selectfont\bfseries}{}{0em}{\thesubsubsection. }
+\titlespacing*{\section}{1.25cm}{1ex plus 0.3ex minus 0.2ex}{0.6ex plus 0.2ex minus 0.1ex}
+\titlespacing*{\subsection}{1.25cm}{1ex plus 0.3ex minus 0.2ex}{0.6ex plus 0.2ex minus 0.1ex}
+\titlespacing*{\subsubsection}{1.25cm}{1ex plus 0.3ex minus 0.2ex}{0.6ex plus 0.2ex minus 0.1ex}
+\usepackage{tocloft}
+\addto\captionsrussian{%
+  \renewcommand{\contentsname}{СОДЕРЖАНИЕ}%
+}
+\renewcommand{\cfttoctitlefont}{\hfill\fontsize{14pt}{18pt}\selectfont\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill\null}
+\setlength{\cftbeforesecskip}{0pt}
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsubsecaftersnum}{.}
+\renewcommand{\cftsubsubsecaftersnum}{.}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftdotsep}{1}
+\cftsetpnumwidth{0.7em}
+\cftsetrmarg{1em}
+\renewcommand{\cftsecfont}{\mdseries}
+\renewcommand{\cftsecpagefont}{\mdseries}
+\renewcommand{\cftsubsecfont}{\mdseries}
+\renewcommand{\cftsubsubsecfont}{\mdseries}
+% Ширина поля номера в оглавлении измеряется по шрифту, а не задаётся
+% константой: при фиксированных 1.5em номер 2.10. не помещается и печатается
+% поверх названия главы, а у остальных пропадает пробел после точки.
+\setlength{\cftsecindent}{0em}
+\setlength{\cftsubsecindent}{0em}
+\setlength{\cftsubsubsecindent}{0em}
+\settowidth{\cftsecnumwidth}{\cftsecfont 9.\enspace}
+\settowidth{\cftsubsecnumwidth}{\cftsubsecfont 9.99.\enspace}
+\settowidth{\cftsubsubsecnumwidth}{\cftsubsubsecfont 9.99.99.\enspace}
+
+\newcommand{\sigline}[3][4cm]{%
+  \begin{tabular}[t]{@{}c@{}}%
+    \makebox[#1][c]{\strut #2} \\[-1em]%
+    \rule{#1}{0.4pt} \\[-1em]%
+    {\scriptsize #3}%
+  \end{tabular}%
+}
+
+% Ширины шапки титульного листа. Колонка эмблемы задаётся явно, ширина
+% текстовой части — остаток от текстового поля за вычетом рамки и отбивок,
+% поэтому шапка не может вылезти за рамку при смене полей страницы.
+\newlength{\ptpemblemwidth}
+\newlength{\ptpheadwidth}
+\newlength{\ptpheadpad}
+\setlength{\ptpemblemwidth}{0.14\textwidth}
+\setlength{\ptpheadpad}{4pt}
+\setlength{\ptpheadwidth}{%
+  \dimexpr\textwidth-\ptpemblemwidth-4\ptpheadpad-3\arrayrulewidth\relax}
+
+\newcommand{\ptpfieldw}[4][4.5cm]{%
+  \par\noindent
+  \makebox[#1][l]{#2}%
+  \begin{tabular}[t]{@{}c@{}}%
+    \makebox[#4][c]{#3} \\[-1.05em]%
+    \rule{#4}{0.4pt}%
+  \end{tabular}\par}
+
+\newcommand{\ptpfield}[3][4.5cm]{%
+  \ptpfieldw[#1]{#2}{#3}{\dimexpr\textwidth-#1\relax}}
+
+\newcommand{\ptpfieldnote}[4][4.5cm]{%
+  \ptpfield[#1]{#2}{#3}%
+  \par\vspace{-0.45em}%
+  % \noindent обязателен: иначе к строке подписи прибавляется абзацный отступ,
+  % и она ровно на \parindent выходит за правое поле.
+  \noindent\hspace*{#1}%
+  \makebox[\dimexpr\textwidth-#1\relax][c]{\footnotesize\itshape #4}\par}
+
+\newcommand{\ptpfieldpar}[3][4.5cm]{%
+  \par\noindent
+  \makebox[#1][l]{#2}%
+  \begin{tabular}[t]{@{}c@{}}%
+    \parbox{\dimexpr\textwidth-#1\relax}{\centering #3} \\[-0.55em]%
+    \rule{\dimexpr\textwidth-#1\relax}{0.4pt}%
+  \end{tabular}\par}
+
+% Блок подписи: метка слева, две подписи прижаты к правому полю.
+% Через tabularx с колонкой X это не работало — при длинной метке
+% («Руководитель практики от кафедры») колонка схлопывалась, и подписи
+% уезжали за правое поле. Здесь ширина подписей фиксирована, а \hfill
+% забирает остаток, поэтому правые края блоков всегда совпадают.
+\newcommand{\ptpsig}[3]{%
+  \par\noindent
+  #1\hfill
+  \sigline[3.8cm]{}{\itshape подпись, дата}%
+  \hspace{0.5cm}%
+  \sigline[3.8cm]{#2}{\itshape #3}\par}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\newpage
+
+% --- Шапка ---
+\vspace*{-60pt}
+\hspace{-65pt}
+\begin{minipage}{0.3\textwidth}
+\hspace*{-20pt}\centering
+\includegraphics[width=\textwidth]{emblem}
+\end{minipage}
+\begin{minipage}{0.67\textwidth}\small \textbf{\vspace*{-0.7ex}
+\hspace*{-6pt}\centerline{Министерство науки и высшего образования Российской Федерации}
+\vspace*{-0.7ex}
+\centerline{Федеральное государственное бюджетное образовательное учреждение }
+\vspace*{-0.7ex}
+\centerline{высшего образования}
+\vspace*{-0.7ex}
+\centerline{<<Московский государственный технический университет}
+\vspace*{-0.7ex}
+\centerline{имени Н.Э. Баумана>>}
+\vspace*{-0.7ex}
+\centerline{(национальный исследовательский университет}
+\vspace*{-0.7ex}
+\centerline{(МГТУ им. Н.Э. Баумана}}\end{minipage}
+
+% --- Полосы ---
+\vspace{-25pt}
+\hspace{-35pt}\rule{\textwidth}{2.3pt}
+
+\vspace*{-20.3pt}
+\hspace{-35pt}\rule{\textwidth}{0.4pt}
+
+% --- Факультет и кафедра ---
+\vspace{1.5ex}
+\hspace{-35pt} \noindent \small ФАКУЛЬТЕТ\hspace{80pt} «Информатика и системы управления»
+
+\vspace*{-16pt}
+\hspace{47pt}\rule{0.83\textwidth}{0.4pt}
+
+\vspace{0.5ex}
+\hspace{-35pt} \noindent \small КАФЕДРА\hspace{50pt} «Теоретическая информатика и компьютерные технологии»
+
+\vspace*{-16pt}
+\hspace{30pt}\rule{0.866\textwidth}{0.4pt}
+
+% --- Название работы ---
+\vspace{6em}
+
+\begin{center}
+\Large {\bf Отчёт по лабораторной работе № 14} \\
+\large «FTP-клиент на Go»
+\end{center}\normalsize
+
+% --- Подписи (tabularx) ---
+\vfill
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}l X c c@{}}
+    Студент \quad \sigline[2.5cm]{ИУ9-32Б}{(Группа)} & & \sigline{}{(Подпись, дата)} & \sigline{А. С. Булдаков}{(И.О. Фамилия)} \\ [1.5cm]
+    Преподаватель & & \sigline{}{(Подпись, дата)} & \sigline{Д. П. Посевин}{(И.О. Фамилия)} \\
+\end{tabularx}
+
+% --- Год ---
+\begin{center}
+\textsl{2026 г.}
+\end{center}
+
+\end{titlepage}
+
+\setcounter{page}{2}
+
+\section{Цель работы}
+
+Разработать FTP-клиент на Go, который загружает локальный файл на FTP-сервер преподавателя в собственный каталог студента. Работа выполняется в два этапа: сначала консольная программа, затем веб"=интерфейс на localhost, через который выполняется та же загрузка.
+
+Требования:
+
+\begin{enumerate}
+  \item Используется протокол FTP, а не SFTP.
+  \item Консольная версия запрашивает путь до локального файла и имя файла на сервере.
+  \item Веб"=версия работает на \texttt{\small localhost:\allowbreak 8080} и содержит поле для пути до файла, поле для имени файла на сервере и кнопку «Отправить».
+  \item Файл загружается в каталог \texttt{\small /Buldakov}.
+\end{enumerate}
+
+\begin{table}[htb]
+    \caption{Параметры подключения}
+    \centering
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Параметр & Значение \\
+\hline
+Сервер & \texttt{\small students.\allowbreak yss.\allowbreak su:\allowbreak 21} (ProFTPD 1.3.4a) \\
+\hline
+Пользователь & \texttt{\small ftpiu8} \\
+\hline
+Каталог & \texttt{\small /Buldakov} \\
+\hline
+Режим соединения данных & пассивный (\texttt{\small PASV}) \\
+\hline
+Режим передачи & потоковый (\texttt{\small MODE S}) \\
+\hline
+Тип данных & двоичный (\texttt{\small TYPE I}) \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Протокол FTP}
+
+FTP использует два TCP-соединения. По управляющему соединению на порт 21 клиент отправляет текстовые команды и получает ответы с трёхзначными кодами. Через отдельное соединение данных передаются содержимое файлов и списки каталогов.
+
+Загрузка файла состоит из команд \texttt{\small USER} и \texttt{\small PASS} (вход), \texttt{\small TYPE I} (двоичный тип), \texttt{\small CWD /Buldakov} (переход в каталог), \texttt{\small PASV} (открытие соединения данных) и \texttt{\small STOR <имя>} (передача файла). В конце клиент отправляет \texttt{\small QUIT}.
+
+Соединение данных открывается одним из двух способов:
+
+\begin{itemize}
+  \item в активном режиме клиент командой \texttt{\small PORT} сообщает свой адрес, и сервер сам подключается к клиенту. Если клиент находится за NAT, такое подключение до него не доходит;
+  \item в пассивном режиме сервер на команду \texttt{\small PASV} отвечает адресом и портом, например \texttt{\small 227 Entering Passive Mode (185,4,72,67,137,40)}, то есть порт 137·256 + 40 = 35112, и клиент сам подключается к серверу. Команда \texttt{\small EPSV} делает то же, но возвращает только порт.
+\end{itemize}
+
+Поэтому клиент работает в пассивном режиме. Сервер отвечает на \texttt{\small EPSV}, но соединение по выданному порту не устанавливается, поэтому \texttt{\small EPSV} в клиенте отключён и используется только \texttt{\small PASV}.
+
+Данные передаются в потоковом режиме: байты файла идут по соединению данных как есть, а конец передачи отмечается закрытием соединения. Блочный и сжатый режимы сервер не поддерживает: на \texttt{\small MODE B} он отвечает \texttt{\small 504 'MODE B' unsupported transfer mode}.
+
+\section{Листинги}
+
+Исходный код приведён в листингах 1–5:
+
+\begin{itemize}
+  \item листинг 1 — функция загрузки на основе библиотеки \texttt{\small github.\allowbreak com/\allowbreak jlaffaye/\allowbreak ftp}, общая для обеих версий;
+  \item листинг 2 — консольная версия;
+  \item листинг 3 — веб"=сервер: \texttt{\small GET /} отдаёт страницу, \texttt{\small POST /upload} загружает файл и возвращает результат;
+  \item листинг 4 — веб"=страница;
+  \item листинг 5 — Makefile.
+\end{itemize}
+
+\begin{lstlisting}[caption={Загрузка файла upload/upload.go},float=htbp]
+// Package upload загружает файл на FTP-сервер students.yss.su в каталог /Buldakov.
+package upload
+
+import (
+	"os"
+	"time"
+
+	"github.com/jlaffaye/ftp"
+)
+
+const (
+	server   = "students.yss.su:21"
+	user     = "ftpiu8"
+	password = "3Ru7yOTA"
+	dir      = "/Buldakov"
+)
+
+// File загружает локальный файл path на сервер под именем name.
+func File(path, name string) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = f.Close() }()
+
+	// Сервер принимает EPSV, но не открывает порт данных — используем только PASV.
+	c, err := ftp.Dial(server, ftp.DialWithTimeout(10*time.Second), ftp.DialWithDisabledEPSV(true))
+	if err != nil {
+		return err
+	}
+	defer func() { _ = c.Quit() }()
+
+	if err := c.Login(user, password); err != nil {
+		return err
+	}
+	if err := c.ChangeDir(dir); err != nil {
+		return err
+	}
+	return c.Stor(name, f)
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Консольная версия cmd/cli/main.go},float=htbp]
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"log"
+	"os"
+
+	"lab14/upload"
+)
+
+func main() {
+	in := bufio.NewScanner(os.Stdin)
+
+	fmt.Print("Путь до файла: ")
+	in.Scan()
+	path := in.Text()
+
+	fmt.Print("Имя файла на сервере: ")
+	in.Scan()
+	name := in.Text()
+
+	if err := upload.File(path, name); err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("Файл загружен:", name)
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Веб-сервер cmd/web/main.go},float=htbp]
+package main
+
+import (
+	_ "embed"
+	"fmt"
+	"log"
+	"net/http"
+
+	"lab14/upload"
+)
+
+//go:embed index.html
+var page []byte
+
+func main() {
+	listen := "localhost:8080"
+
+	http.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write(page)
+	})
+
+	http.HandleFunc("POST /upload", func(w http.ResponseWriter, r *http.Request) {
+		name := r.FormValue("name")
+		if err := upload.File(r.FormValue("path"), name); err != nil {
+			_, _ = fmt.Fprintln(w, "Ошибка:", err)
+			return
+		}
+		_, _ = fmt.Fprintln(w, "Файл загружен:", name)
+	})
+
+	log.Printf("откройте http://%s", listen)
+	log.Fatal(http.ListenAndServe(listen, nil))
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Веб-страница cmd/web/index.html},float=htbp]
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Лаба 14</title>
+</head>
+<body>
+<h1>Лаба 14</h1>
+<form action="/upload" method="post">
+  <p><input name="path" placeholder="путь до файла" size="50" required></p>
+  <p><input name="name" placeholder="имя файла на сервере" size="50" required></p>
+  <p><button>Отправить</button></p>
+</form>
+</body>
+</html>
+\end{lstlisting}
+
+\begin{lstlisting}[language={make},caption={Makefile},float=htbp]
+.PHONY: cli web build
+
+cli:
+	go run ./cmd/cli
+
+web:
+	go run ./cmd/web
+
+build:
+	go build -trimpath -o bin/cli ./cmd/cli
+	go build -trimpath -o bin/web ./cmd/web
+\end{lstlisting}
+
+\section{Результат работы}
+
+На сервер загружался текстовый файл \texttt{\small test.txt} размером 19 байт: консольной версией под именем \texttt{\small cli.txt} (листинг 6) и через веб"=страницу под именем \texttt{\small web.txt} (рисунок 1).
+
+\begin{lstlisting}[caption={Работа консольной версии},float=htbp]
+$ ./bin/cli
+Путь до файла: /home/arseny/projects/net-labs/lab14/test.txt
+Имя файла на сервере: cli.txt
+Файл загружен: cli.txt
+\end{lstlisting}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.8\textwidth]{\detokenize{img/web-form.png}}
+    \caption{Веб-страница с заполненной формой}
+\end{figure}
+
+Оба файла появились в каталоге \texttt{\small /Buldakov} с исходным размером (листинг 7).
+
+\begin{lstlisting}[caption={Содержимое каталога на сервере},float=htbp]
+-rw-r--r--   1 ftpiu8   students.yss.su       19 Dec  1 10:29 cli.txt
+-rw-r--r--   1 ftpiu8   students.yss.su       19 Dec  1 10:27 web.txt
+\end{lstlisting}
+
+\section{Вывод}
+
+Разработан FTP-клиент на Go в двух вариантах: консольном и с веб"=интерфейсом на localhost. Обе версии используют общую функцию загрузки. Файл передаётся в двоичном типе, в потоковом режиме и через пассивное соединение данных. Активный режим не подходит клиенту за NAT. От \texttt{\small EPSV} пришлось отказаться, потому что на этом сервере соединение по выданному им порту не устанавливается.
+
+\end{document}
