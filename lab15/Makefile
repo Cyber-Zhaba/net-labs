@@ -2,8 +2,8 @@ GOBIN_DIR := $(shell go env GOPATH)/bin
 export PATH := $(GOBIN_DIR):$(PATH)
 
 # VDS₁ — proxy (WebSocket + gRPC-клиент), VDS₂ — agent (gRPC-сервер)
-VDS1 := root@82.115.222.33
-VDS2 := root@82.115.222.32
+VDS1 := root@185.104.251.226
+VDS2 := root@185.102.139.161
 
 .PHONY: proto fmt fix build deploy
 

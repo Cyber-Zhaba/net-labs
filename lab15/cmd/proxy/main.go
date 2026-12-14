@@ -14,7 +14,7 @@ import (
 
 func main() {
 	listen := ":8008"
-	agent := "82.115.222.32:8008"
+	agent := "185.102.139.161:8008"
 	password := "bibbob"
 
 	conn, err := grpc.NewClient(agent, grpc.WithTransportCredentials(insecure.NewCredentials()))
