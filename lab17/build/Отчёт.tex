@@ -1,0 +1,720 @@
+\documentclass[a4paper, 14pt]{extarticle}
+\usepackage{geometry}
+\geometry{a4paper,tmargin=2cm,bmargin=2cm,lmargin=3cm,rmargin=1.5cm}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+\usepackage[english, main=russian]{babel}
+\usepackage{textcomp}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\graphicspath{ {./} {./images/} }
+\usepackage{float}
+\usepackage[section]{placeins}
+% Значения по умолчанию требуют, чтобы текст занимал не меньше 80 % страницы,
+% а иллюстрация внизу — не больше 30 %. Из-за этого крупный рисунок не
+% помещался на своей странице и уезжал, оставляя её наполовину пустой.
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\usepackage{wrapfig}
+% \sloppy не используется намеренно: он снимает штраф за разреженные строки
+% целиком, и абзац с длинным неразрывным словом разгоняется пробелами вдвое
+% шире нормальных. \emergencystretch включается только там, где иначе строка
+% вышла бы за поле.
+\setlength{\emergencystretch}{3em}
+\clubpenalty=10000
+\widowpenalty=10000
+\usepackage{enumitem}
+\setlist[enumerate,1]{label=\arabic*., leftmargin=1.25cm, itemsep=0pt, parsep=0pt}
+\setlist[itemize]{label={---}, leftmargin=1.25cm, itemsep=0pt, parsep=0pt}
+\usepackage{caption}
+\usepackage{hyperref}
+\hypersetup {unicode=true}
+\DeclareCaptionLabelSeparator*{emdash}{~--- }
+\captionsetup[figure]{labelsep=emdash,font=onehalfspacing,position=bottom,name=Рисунок}
+\captionsetup[table]{labelsep=emdash,font=onehalfspacing,position=top,name=Таблица,singlelinecheck=false,justification=raggedright}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Палитра подсветки. Тона различаются не только цветом, но и светлотой,
+% поэтому листинг остаётся читаемым и на чёрно-белой печати.
+\definecolor{lstkeyword}{RGB}{0,0,139}
+\definecolor{lststring}{RGB}{139,0,0}
+\definecolor{lstlineno}{RGB}{130,130,130}
+
+% Встроенный диалект C++ в listings старше стандарта: auto, nullptr, override
+% и прочее он не знает. Расширяем его, а не подменяем, чтобы сохранить разбор
+% строк, комментариев и препроцессора.
+\lstdefinelanguage[modern]{C++}[ISO]{C++}{%
+  morekeywords={%
+    auto,nullptr,constexpr,consteval,constinit,noexcept,override,final,%
+    decltype,static_assert,thread_local,alignas,alignof,concept,requires,%
+    co_await,co_yield,co_return,import,module,%
+    Q_OBJECT,Q_SLOTS,Q_SIGNALS,Q_PROPERTY,signals,slots,emit%
+  }%
+}
+
+\lstset{
+  basicstyle=\ttfamily\small\setstretch{1.0},
+  keywordstyle=\bfseries\color{lstkeyword},
+  % Комментарии не выделяются ни цветом, ни начертанием. listings применяет
+  % стиль только к символам своего алфавита, кириллица в него не входит:
+  % цветной commentstyle красит в смешанном комментарии одну латиницу, и текст
+  % рябит двумя цветами. extendedchars=true включает кириллицу в алфавит, но
+  % при этом теряет пробелы между русскими словами, а alsoletter с кириллицей
+  % не собирается вовсе. Однородный комментарий лучше пёстрого.
+  commentstyle=,
+  stringstyle=\color{lststring},
+  numberstyle=\scriptsize\color{lstlineno},
+  identifierstyle=,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=t,
+  inputencoding=utf8,
+  frame=single,
+  keepspaces=true,
+  numbers=left,
+  numbersep=7pt,
+  aboveskip=0.7\baselineskip,
+  belowskip=0.4\baselineskip,
+  postbreak=\mbox{\textcolor{lstlineno}{$\hookrightarrow$}\space},
+  xleftmargin=25pt,
+  xrightmargin=25pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  stepnumber=1,
+  tabsize=2,
+}
+\renewcommand{\lstlistingname}{Листинг}
+\captionsetup[lstlisting]{labelsep=emdash,font=onehalfspacing,position=top,singlelinecheck=false,justification=raggedright}
+\usepackage{amsthm,amsfonts,amsmath,amssymb,amscd}
+\usepackage{mathtools}
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
+\usepackage[perpage]{footmisc}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\titleformat{\section}{\fontsize{14pt}{18pt}\selectfont\bfseries}{}{0em}{\thesection. }
+\titleformat{\subsection}{\fontsize{14pt}{18pt}\selectfont\bfseries}{}{0em}{\thesubsection. }
+\titleformat{\subsubsection}{\fontsize{14pt}{18pt}\selectfont\bfseries}{}{0em}{\thesubsubsection. }
+\titlespacing*{\section}{1.25cm}{1ex plus 0.3ex minus 0.2ex}{0.6ex plus 0.2ex minus 0.1ex}
+\titlespacing*{\subsection}{1.25cm}{1ex plus 0.3ex minus 0.2ex}{0.6ex plus 0.2ex minus 0.1ex}
+\titlespacing*{\subsubsection}{1.25cm}{1ex plus 0.3ex minus 0.2ex}{0.6ex plus 0.2ex minus 0.1ex}
+\usepackage{tocloft}
+\addto\captionsrussian{%
+  \renewcommand{\contentsname}{СОДЕРЖАНИЕ}%
+}
+\renewcommand{\cfttoctitlefont}{\hfill\fontsize{14pt}{18pt}\selectfont\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill\null}
+\setlength{\cftbeforesecskip}{0pt}
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsubsecaftersnum}{.}
+\renewcommand{\cftsubsubsecaftersnum}{.}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftdotsep}{1}
+\cftsetpnumwidth{0.7em}
+\cftsetrmarg{1em}
+\renewcommand{\cftsecfont}{\mdseries}
+\renewcommand{\cftsecpagefont}{\mdseries}
+\renewcommand{\cftsubsecfont}{\mdseries}
+\renewcommand{\cftsubsubsecfont}{\mdseries}
+% Ширина поля номера в оглавлении измеряется по шрифту, а не задаётся
+% константой: при фиксированных 1.5em номер 2.10. не помещается и печатается
+% поверх названия главы, а у остальных пропадает пробел после точки.
+\setlength{\cftsecindent}{0em}
+\setlength{\cftsubsecindent}{0em}
+\setlength{\cftsubsubsecindent}{0em}
+\settowidth{\cftsecnumwidth}{\cftsecfont 9.\enspace}
+\settowidth{\cftsubsecnumwidth}{\cftsubsecfont 9.99.\enspace}
+\settowidth{\cftsubsubsecnumwidth}{\cftsubsubsecfont 9.99.99.\enspace}
+
+\newcommand{\sigline}[3][4cm]{%
+  \begin{tabular}[t]{@{}c@{}}%
+    \makebox[#1][c]{\strut #2} \\[-1em]%
+    \rule{#1}{0.4pt} \\[-1em]%
+    {\scriptsize #3}%
+  \end{tabular}%
+}
+
+% Ширины шапки титульного листа. Колонка эмблемы задаётся явно, ширина
+% текстовой части — остаток от текстового поля за вычетом рамки и отбивок,
+% поэтому шапка не может вылезти за рамку при смене полей страницы.
+\newlength{\ptpemblemwidth}
+\newlength{\ptpheadwidth}
+\newlength{\ptpheadpad}
+\setlength{\ptpemblemwidth}{0.14\textwidth}
+\setlength{\ptpheadpad}{4pt}
+\setlength{\ptpheadwidth}{%
+  \dimexpr\textwidth-\ptpemblemwidth-4\ptpheadpad-3\arrayrulewidth\relax}
+
+\newcommand{\ptpfieldw}[4][4.5cm]{%
+  \par\noindent
+  \makebox[#1][l]{#2}%
+  \begin{tabular}[t]{@{}c@{}}%
+    \makebox[#4][c]{#3} \\[-1.05em]%
+    \rule{#4}{0.4pt}%
+  \end{tabular}\par}
+
+\newcommand{\ptpfield}[3][4.5cm]{%
+  \ptpfieldw[#1]{#2}{#3}{\dimexpr\textwidth-#1\relax}}
+
+\newcommand{\ptpfieldnote}[4][4.5cm]{%
+  \ptpfield[#1]{#2}{#3}%
+  \par\vspace{-0.45em}%
+  % \noindent обязателен: иначе к строке подписи прибавляется абзацный отступ,
+  % и она ровно на \parindent выходит за правое поле.
+  \noindent\hspace*{#1}%
+  \makebox[\dimexpr\textwidth-#1\relax][c]{\footnotesize\itshape #4}\par}
+
+\newcommand{\ptpfieldpar}[3][4.5cm]{%
+  \par\noindent
+  \makebox[#1][l]{#2}%
+  \begin{tabular}[t]{@{}c@{}}%
+    \parbox{\dimexpr\textwidth-#1\relax}{\centering #3} \\[-0.55em]%
+    \rule{\dimexpr\textwidth-#1\relax}{0.4pt}%
+  \end{tabular}\par}
+
+% Блок подписи: метка слева, две подписи прижаты к правому полю.
+% Через tabularx с колонкой X это не работало — при длинной метке
+% («Руководитель практики от кафедры») колонка схлопывалась, и подписи
+% уезжали за правое поле. Здесь ширина подписей фиксирована, а \hfill
+% забирает остаток, поэтому правые края блоков всегда совпадают.
+\newcommand{\ptpsig}[3]{%
+  \par\noindent
+  #1\hfill
+  \sigline[3.8cm]{}{\itshape подпись, дата}%
+  \hspace{0.5cm}%
+  \sigline[3.8cm]{#2}{\itshape #3}\par}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\newpage
+
+% --- Шапка ---
+\vspace*{-60pt}
+\hspace{-65pt}
+\begin{minipage}{0.3\textwidth}
+\hspace*{-20pt}\centering
+\includegraphics[width=\textwidth]{emblem}
+\end{minipage}
+\begin{minipage}{0.67\textwidth}\small \textbf{\vspace*{-0.7ex}
+\hspace*{-6pt}\centerline{Министерство науки и высшего образования Российской Федерации}
+\vspace*{-0.7ex}
+\centerline{Федеральное государственное бюджетное образовательное учреждение }
+\vspace*{-0.7ex}
+\centerline{высшего образования}
+\vspace*{-0.7ex}
+\centerline{<<Московский государственный технический университет}
+\vspace*{-0.7ex}
+\centerline{имени Н.Э. Баумана>>}
+\vspace*{-0.7ex}
+\centerline{(национальный исследовательский университет}
+\vspace*{-0.7ex}
+\centerline{(МГТУ им. Н.Э. Баумана}}\end{minipage}
+
+% --- Полосы ---
+\vspace{-25pt}
+\hspace{-35pt}\rule{\textwidth}{2.3pt}
+
+\vspace*{-20.3pt}
+\hspace{-35pt}\rule{\textwidth}{0.4pt}
+
+% --- Факультет и кафедра ---
+\vspace{1.5ex}
+\hspace{-35pt} \noindent \small ФАКУЛЬТЕТ\hspace{80pt} «Информатика и системы управления»
+
+\vspace*{-16pt}
+\hspace{47pt}\rule{0.83\textwidth}{0.4pt}
+
+\vspace{0.5ex}
+\hspace{-35pt} \noindent \small КАФЕДРА\hspace{50pt} «Теоретическая информатика и компьютерные технологии»
+
+\vspace*{-16pt}
+\hspace{30pt}\rule{0.866\textwidth}{0.4pt}
+
+% --- Название работы ---
+\vspace{6em}
+
+\begin{center}
+\Large {\bf Отчёт по лабораторной работе № 17} \\
+\large «Анализатор хостинг-сервера»
+\end{center}\normalsize
+
+% --- Подписи (tabularx) ---
+\vfill
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}l X c c@{}}
+    Студент \quad \sigline[2.5cm]{ИУ9-32Б}{(Группа)} & & \sigline{}{(Подпись, дата)} & \sigline{А. С. Булдаков}{(И.О. Фамилия)} \\ [1.5cm]
+    Преподаватель & & \sigline{}{(Подпись, дата)} & \sigline{Д. П. Посевин}{(И.О. Фамилия)} \\
+\end{tabularx}
+
+% --- Год ---
+\begin{center}
+\textsl{2026 г.}
+\end{center}
+
+\end{titlepage}
+
+\setcounter{page}{2}
+
+\section{Цель работы}
+
+Разработать веб"=ориентированный анализатор хостинг"=сервера без использования nmap. На вход сервису передаётся только доменное имя. Сервис находит IP-адреса машин, которые обслуживают домен, проверяет на них стандартные порты прикладных протоколов, разобранных в курсе, и выводит на дашборд ответы серверов и сведения о домене.
+
+Требования:
+
+\begin{enumerate}
+  \item На вход подаётся только домен, порты и адреса пользователь не вводит.
+  \item Адреса для HTTP, HTTPS, FTP и SSH берутся из A-записей домена, адреса почтовых серверов для SMTP — из MX-записей. Записей может быть несколько, проверяются все.
+  \item Пробы выполняются собственными TCP-соединениями на порты 80, 443, 21, 22 и 25.
+  \item Для каждого порта на дашборд выводится краткий ответ сервера: строка статуса HTTP или приветствие SMTP, FTP и SSH. По кнопке «все заголовки» выводится полный ответ.
+  \item Для SMTP после приветствия отправляется команда \texttt{\small EHLO}.
+  \item Блок «host info» содержит сведения whois о домене.
+\end{enumerate}
+
+\begin{table}[htb]
+    \caption{Узел системы}
+    \centering
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|l|}
+\hline
+Узел & Адрес & Программа & Порт \\
+\hline
+VDS (net2.\allowbreak yss.\allowbreak su) & 185.\allowbreak 102.\allowbreak 139.\allowbreak 161 & \texttt{\small scanner} & 8085 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[htb]
+    \caption{Проверяемые порты}
+    \centering
+\begin{tabularx}{\textwidth}{|l|l|l|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Протокол & Порт & Адреса & Что отправляется & Что выводится \\
+\hline
+HTTP & 80 & A & \texttt{\small GET /} с заголовком \texttt{\small Host} & строка статуса и заголовки \\
+\hline
+HTTPS & 443 & A & \texttt{\small GET /} по TLS, SNI — домен & строка статуса и заголовки \\
+\hline
+FTP & 21 & A & \texttt{\small QUIT} & приветствие \texttt{\small 220} \\
+\hline
+SSH & 22 & A & ничего & строка версии \texttt{\small SSH-2.0-…} \\
+\hline
+SMTP & 25 & MX & \texttt{\small EHLO}, \texttt{\small QUIT} & приветствие \texttt{\small 220} и ответ на \texttt{\small EHLO} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Реализация}
+
+Программа \texttt{\small scanner} написана на Go и состоит из одного файла. Она отдаёт страницу дашборда и обрабатывает запрос \texttt{\small GET /\allowbreak scan?domain=\allowbreak …}, на который возвращает JSON с результатами. Страница встроена в исполняемый файл директивой \texttt{\small go:embed}.
+
+Резолв домена выполняется функциями \texttt{\small net.\allowbreak LookupIP} и \texttt{\small net.\allowbreak LookupMX}. Whois реализован собственным клиентом по TCP на порт 43: сначала у \texttt{\small whois.\allowbreak iana.\allowbreak org} запрашивается whois-сервер доменной зоны (поле \texttt{\small refer}), затем домен запрашивается у этого сервера. Для зоны \texttt{\small .ru} это \texttt{\small whois.\allowbreak tcinet.\allowbreak ru}.
+
+HTTP-запрос формируется вручную и отправляется на IP-адрес с заголовком \texttt{\small Host}, поэтому видно, что отвечает каждая машина из A-записей. Перенаправления не выполняются, выводится первый ответ сервера. Для HTTPS соединение устанавливается через \texttt{\small crypto/tls} с SNI, равным домену. Сертификат не проверяется, так как задача — получить ответ сервера, а не проверить его подлинность. В запросе указан \texttt{\small User-Agent} утилиты curl: межсетевой экран bmstu.ru молча разрывает соединение с незнакомым \texttt{\small User-Agent}.
+
+Ответы SMTP и FTP могут быть многострочными: строки вида \texttt{\small 250-…} продолжают ответ, строка \texttt{\small 250 …} его завершает. Приветствие SSH — одна строка. Все пробы выполняются параллельно в отдельных горутинах, тайм"=аут каждой — 5 секунд.
+
+\section{Листинги}
+
+Исходный код приведён в листингах 1–9:
+
+\begin{itemize}
+  \item листинг 1 — структуры результата, которые сервер отдаёт странице в JSON;
+  \item листинг 2 — резолв A-записей и клиент whois;
+  \item листинг 3 — чтение многострочного ответа SMTP и FTP;
+  \item листинг 4 — проба HTTP и HTTPS;
+  \item листинг 5 — пробы FTP, SSH и SMTP;
+  \item листинг 6 — сканирование домена: резолв, формирование списка проб и их параллельный запуск;
+  \item листинг 7 — веб"=сервер;
+  \item листинг 8 — сценарий страницы index.html;
+  \item листинг 9 — Makefile: сборка и запуск на сервере в сессии tmux.
+\end{itemize}
+
+\begin{lstlisting}[caption={main.go: структуры результата},float=htbp]
+// scanner — веб-анализатор хостинг-сервера.
+// По домену находит A- и MX-адреса, whois и ответы серверов
+// на стандартных портах HTTP, HTTPS, FTP, SSH и SMTP.
+package main
+
+import (
+	"bufio"
+	"crypto/tls"
+	_ "embed"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"io"
+	"log"
+	"net"
+	"net/http"
+	"sort"
+	"strings"
+	"sync"
+	"time"
+)
+
+//go:embed index.html
+var indexHTML []byte
+
+const timeout = 5 * time.Second
+
+type MX struct {
+	Host string   `json:"host"`
+	Pref uint16   `json:"pref"`
+	IPs  []string `json:"ips"`
+}
+
+type Probe struct {
+	Proto   string `json:"proto"`
+	Host    string `json:"host"`
+	IP      string `json:"ip"`
+	Port    int    `json:"port"`
+	Open    bool   `json:"open"`
+	Summary string `json:"summary"`
+	Full    string `json:"full"`
+}
+
+type Report struct {
+	Domain string   `json:"domain"`
+	Whois  string   `json:"whois"`
+	A      []string `json:"a"`
+	MX     []MX     `json:"mx"`
+	Probes []Probe  `json:"probes"`
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={main.go: резолв и клиент whois},float=htbp]
+// ipv4 возвращает A-записи имени.
+func ipv4(name string) []string {
+	ips, err := net.LookupIP(name)
+	if err != nil {
+		return nil
+	}
+	var out []string
+	for _, ip := range ips {
+		if v4 := ip.To4(); v4 != nil {
+			out = append(out, v4.String())
+		}
+	}
+	return out
+}
+
+// whoisQuery отправляет запрос whois-серверу по TCP:43 и возвращает ответ.
+func whoisQuery(server, query string) (string, error) {
+	c, err := net.DialTimeout("tcp", server+":43", timeout)
+	if err != nil {
+		return "", err
+	}
+	defer c.Close()
+	c.SetDeadline(time.Now().Add(2 * timeout))
+	fmt.Fprintf(c, "%s\r\n", query)
+	b, err := io.ReadAll(c)
+	return string(b), err
+}
+
+// whois спрашивает у IANA whois-сервер зоны и запрашивает домен у него.
+func whois(domain string) string {
+	iana, err := whoisQuery("whois.iana.org", domain)
+	if err != nil {
+		return "whois.iana.org: " + err.Error()
+	}
+	for _, line := range strings.Split(iana, "\n") {
+		if strings.HasPrefix(line, "refer:") {
+			server := strings.TrimSpace(strings.TrimPrefix(line, "refer:"))
+			ans, err := whoisQuery(server, domain)
+			if err != nil {
+				return server + ": " + err.Error()
+			}
+			return "whois-сервер: " + server + "\n\n" + ans
+		}
+	}
+	return iana
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={main.go: чтение ответа SMTP и FTP},float=htbp]
+// readReply читает ответ SMTP/FTP: строки вида "220-..." до строки "220 ...".
+func readReply(r *bufio.Reader) (string, error) {
+	var sb strings.Builder
+	for {
+		line, err := r.ReadString('\n')
+		sb.WriteString(line)
+		if err != nil {
+			return sb.String(), err
+		}
+		if len(line) < 4 || line[3] != '-' {
+			return sb.String(), nil
+		}
+	}
+}
+
+func firstLine(s string) string {
+	return strings.TrimSpace(strings.SplitN(s, "\n", 2)[0])
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={main.go: проба HTTP и HTTPS},float=htbp]
+// probeHTTP отправляет GET / на ip:port с заголовком Host и читает заголовки ответа.
+func probeHTTP(p *Probe, domain string) {
+	addr := net.JoinHostPort(p.IP, fmt.Sprint(p.Port))
+	var c net.Conn
+	var err error
+	d := &net.Dialer{Timeout: timeout}
+	if p.Port == 443 {
+		c, err = tls.DialWithDialer(d, "tcp", addr, &tls.Config{ServerName: domain, InsecureSkipVerify: true})
+	} else {
+		c, err = d.Dial("tcp", addr)
+	}
+	if err != nil {
+		p.Summary = err.Error()
+		return
+	}
+	defer c.Close()
+	p.Open = true
+	c.SetDeadline(time.Now().Add(timeout))
+	// User-Agent как у curl: WAF некоторых сайтов (bmstu.ru) молча рвёт соединение с незнакомым UA.
+	fmt.Fprintf(c, "GET / HTTP/1.1\r\nHost: %s\r\nUser-Agent: curl/8.5.0\r\nAccept: */*\r\nConnection: close\r\n\r\n", domain)
+	r := bufio.NewReader(c)
+	var sb strings.Builder
+	for {
+		line, err := r.ReadString('\n')
+		sb.WriteString(line)
+		if err != nil || line == "\r\n" || line == "\n" {
+			break
+		}
+	}
+	p.Full = sb.String()
+	p.Summary = firstLine(p.Full)
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={main.go: пробы FTP, SSH и SMTP},float=htbp]
+// probeBanner читает приветствие FTP/SSH/SMTP; для SMTP ещё отправляет EHLO.
+func probeBanner(p *Probe) {
+	c, err := net.DialTimeout("tcp", net.JoinHostPort(p.IP, fmt.Sprint(p.Port)), timeout)
+	if err != nil {
+		p.Summary = err.Error()
+		return
+	}
+	defer c.Close()
+	p.Open = true
+	c.SetDeadline(time.Now().Add(timeout))
+	r := bufio.NewReader(c)
+	var sb strings.Builder
+	var banner string
+	if p.Proto == "SSH" {
+		banner, _ = r.ReadString('\n') // SSH-2.0-... — одна строка
+	} else {
+		banner, _ = readReply(r)
+	}
+	p.Summary = firstLine(banner)
+	if p.Summary == "" {
+		p.Summary = "порт открыт, сервер ничего не прислал"
+		return
+	}
+	sb.WriteString(banner)
+	switch p.Proto {
+	case "FTP":
+		fmt.Fprint(c, "QUIT\r\n")
+		sb.WriteString("> QUIT\n")
+		reply, _ := readReply(r)
+		sb.WriteString(reply)
+	case "SMTP":
+		fmt.Fprint(c, "EHLO scanner\r\n")
+		sb.WriteString("> EHLO scanner\n")
+		reply, _ := readReply(r)
+		sb.WriteString(reply)
+		fmt.Fprint(c, "QUIT\r\n")
+		sb.WriteString("> QUIT\n")
+		reply, _ = readReply(r)
+		sb.WriteString(reply)
+	}
+	p.Full = sb.String()
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={main.go: сканирование домена},float=htbp]
+func scan(domain string) Report {
+	rep := Report{Domain: domain, A: ipv4(domain)}
+	var wg sync.WaitGroup
+
+	wg.Add(1)
+	go func() { defer wg.Done(); rep.Whois = whois(domain) }()
+
+	mxs, _ := net.LookupMX(domain)
+	sort.Slice(mxs, func(i, j int) bool { return mxs[i].Pref < mxs[j].Pref })
+	for _, m := range mxs {
+		host := strings.TrimSuffix(m.Host, ".")
+		rep.MX = append(rep.MX, MX{Host: host, Pref: m.Pref, IPs: ipv4(host)})
+	}
+
+	for _, ip := range rep.A {
+		rep.Probes = append(rep.Probes,
+			Probe{Proto: "HTTP", Host: domain, IP: ip, Port: 80},
+			Probe{Proto: "HTTP", Host: domain, IP: ip, Port: 443},
+			Probe{Proto: "FTP", Host: domain, IP: ip, Port: 21},
+			Probe{Proto: "SSH", Host: domain, IP: ip, Port: 22},
+		)
+	}
+	for _, m := range rep.MX {
+		for _, ip := range m.IPs {
+			rep.Probes = append(rep.Probes, Probe{Proto: "SMTP", Host: m.Host, IP: ip, Port: 25})
+		}
+	}
+
+	for i := range rep.Probes {
+		wg.Add(1)
+		go func(p *Probe) {
+			defer wg.Done()
+			if p.Proto == "HTTP" {
+				probeHTTP(p, domain)
+			} else {
+				probeBanner(p)
+			}
+		}(&rep.Probes[i])
+	}
+	wg.Wait()
+	return rep
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={main.go: веб-сервер},float=htbp]
+func main() {
+	addr := flag.String("addr", ":8085", "адрес веб-сервера")
+	flag.Parse()
+
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.Write(indexHTML)
+	})
+	http.HandleFunc("/scan", func(w http.ResponseWriter, r *http.Request) {
+		domain := strings.TrimSpace(strings.ToLower(r.URL.Query().Get("domain")))
+		if domain == "" {
+			http.Error(w, "нужен домен", http.StatusBadRequest)
+			return
+		}
+		log.Printf("%s: scan %s", r.RemoteAddr, domain)
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(scan(domain))
+	})
+	log.Printf("слушаю %s", *addr)
+	log.Fatal(http.ListenAndServe(*addr, nil))
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Сценарий страницы index.html},float=htbp]
+const $ = id => document.getElementById(id);
+
+function esc(s) {
+  return s.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+}
+
+async function scan() {
+  const domain = $('domain').value.trim();
+  if (!domain) return;
+  $('status').textContent = 'сканирую ' + domain + '…';
+  for (const id of ['HTTP', 'SMTP', 'FTP', 'SSH', 'dns', 'whois']) $(id).innerHTML = '';
+  const resp = await fetch('/scan?domain=' + encodeURIComponent(domain));
+  const rep = await resp.json();
+  $('status').textContent = 'готово: ' + domain;
+
+  let dns = '<p>A: ' + (rep.a || []).join(', ') + '</p><p>MX:<br>';
+  for (const m of rep.mx || []) dns += m.pref + ' ' + m.host + ' → ' + (m.ips || []).join(', ') + '<br>';
+  $('dns').innerHTML = dns + '</p>';
+  $('whois').textContent = rep.whois;
+
+  for (const p of rep.probes || []) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    const where = p.proto === 'SMTP' ? p.host + ' ' + p.ip : p.ip;
+    row.innerHTML = '<span class="' + (p.open ? 'open' : 'closed') + '">' +
+      esc(where + ':' + p.port + ': ' + p.summary) + '</span>';
+    if (p.full) {
+      const btn = document.createElement('button');
+      btn.textContent = 'все заголовки';
+      const pre = document.createElement('pre');
+      pre.className = 'full';
+      pre.textContent = p.full;
+      btn.onclick = () => pre.style.display = pre.style.display === 'block' ? 'none' : 'block';
+      row.append(' ', btn, pre);
+    }
+    $(p.proto).append(row);
+  }
+}
+
+$('go').onclick = scan;
+$('domain').onkeydown = e => { if (e.key === 'Enter') scan(); };
+\end{lstlisting}
+
+\begin{lstlisting}[language={make},caption={Makefile},float=htbp]
+HOST = root@net2.yss.su
+PORT = 8085
+
+scanner: main.go index.html
+	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o scanner .
+
+deploy: scanner
+	ssh $(HOST) "mkdir -p /root/lab17; tmux kill-session -t lab17 2>/dev/null; true"
+	scp scanner $(HOST):/root/lab17/scanner
+	ssh $(HOST) "tmux new -d -s lab17 -c /root/lab17 ./scanner -addr :$(PORT)"
+
+.PHONY: deploy
+\end{lstlisting}
+
+\section{Результат работы}
+
+Сервис запущен на \texttt{\small http:\allowbreak /\allowbreak /\allowbreak net2.\allowbreak yss.\allowbreak su:\allowbreak 8085}. Результаты проверки доменов bmstu.ru, mipt.ru и yss.su приведены в таблице 3.
+
+\begin{table}[htb]
+    \caption{Результаты сканирования}
+    \centering
+\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Проба & bmstu.ru & mipt.ru & yss.su \\
+\hline
+A & 195.\allowbreak 19.\allowbreak 34.\allowbreak 250 & 192.\allowbreak 188.\allowbreak 189.\allowbreak 148 & 185.4.72.67 \\
+\hline
+HTTP 80 & \texttt{\small 301 Moved Permanently} & \texttt{\small 308 Permanent Redirect} & \texttt{\small 200 OK} \\
+\hline
+HTTPS 443 & \texttt{\small 200 OK} & \texttt{\small 200 OK} & \texttt{\small 200 OK} \\
+\hline
+FTP 21 & соединение отклонено & хост недоступен & \texttt{\small 220 ProFTPD 1.3.4a Server} \\
+\hline
+SSH 22 & \texttt{\small SSH-\allowbreak 2.\allowbreak 0-\allowbreak OpenSSH\_\allowbreak 10.\allowbreak 0} & \texttt{\small SSH-\allowbreak 2.\allowbreak 0-\allowbreak OpenSSH\_\allowbreak 7.\allowbreak 4} & \texttt{\small SSH-\allowbreak 2.\allowbreak 0-\allowbreak OpenSSH\_\allowbreak 6.\allowbreak 0p1} \\
+\hline
+SMTP 25 & mailhub.\allowbreak bmstu.\allowbreak ru:\allowbreak  \texttt{\small 220 … ESMTP Postfix}, mail.\allowbreak bmstu.\allowbreak ru и ksmg.\allowbreak bmstu.\allowbreak ru:\allowbreak  тайм"=аут & ksmgateway.\allowbreak mipt.\allowbreak ru и relay1.\allowbreak telecom.\allowbreak mipt.\allowbreak ru:\allowbreak  \texttt{\small 220 … ESMTP} & mail.\allowbreak yss.\allowbreak su:\allowbreak  \texttt{\small 220 … ESMTP Postfix} \\
+\hline
+\end{tabularx}
+\end{table}
+
+На порту 80 bmstu.ru и mipt.ru перенаправляют на HTTPS, на порту 443 отвечают \texttt{\small 200}. FTP на их веб"=серверах не запущен. Из трёх MX-серверов bmstu.ru с VDS доступен только один. У yss.su все пять сервисов работают на одной машине: MX-запись указывает на тот же адрес 185.4.72.67, что и A-запись.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.8\textwidth]{\detokenize{img/dashboard.png}}
+    \caption{Дашборд после сканирования bmstu.ru}
+\end{figure}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.8\textwidth]{\detokenize{img/headers.png}}
+    \caption{Полные ответы HTTPS и SMTP по кнопке «все заголовки»}
+\end{figure}
+
+\end{document}
