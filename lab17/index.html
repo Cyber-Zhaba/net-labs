@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Анализатор хостинг-сервера</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  #top { display: flex; gap: 20px; align-items: flex-start; }
+  #form { flex: 1; text-align: center; padding-top: 40px; }
+  #form input { font-size: 18px; width: 300px; }
+  #form button { font-size: 18px; }
+  #info { width: 480px; border: 1px solid #999; padding: 8px; }
+  #info pre { max-height: 260px; overflow: auto; font-size: 12px; }
+  #cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
+  .col { border: 1px solid #999; padding: 8px; }
+  .col h2 { text-align: center; margin: 0 0 8px; }
+  .row { margin-bottom: 8px; font-family: monospace; font-size: 13px; }
+  .open { color: green; }
+  .closed { color: #b00; }
+  pre.full { background: #f3f3f3; padding: 6px; white-space: pre-wrap; display: none; }
+</style>
+</head>
+<body>
+<div id="top">
+  <div id="form">
+    <input id="domain" value="rambler.ru">
+    <button id="go">→</button>
+    <p id="status"></p>
+  </div>
+  <div id="info">
+    <b>host info</b>
+    <div id="dns"></div>
+    <pre id="whois"></pre>
+  </div>
+</div>
+<div id="cols">
+  <div class="col"><h2>HTTP</h2><div id="HTTP"></div></div>
+  <div class="col"><h2>SMTP</h2><div id="SMTP"></div></div>
+  <div class="col"><h2>FTP</h2><div id="FTP"></div></div>
+  <div class="col"><h2>SSH</h2><div id="SSH"></div></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+
+function esc(s) {
+  return s.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+}
+
+async function scan() {
+  const domain = $('domain').value.trim();
+  if (!domain) return;
+  $('status').textContent = 'сканирую ' + domain + '…';
+  for (const id of ['HTTP', 'SMTP', 'FTP', 'SSH', 'dns', 'whois']) $(id).innerHTML = '';
+  const resp = await fetch('/scan?domain=' + encodeURIComponent(domain));
+  const rep = await resp.json();
+  $('status').textContent = 'готово: ' + domain;
+
+  let dns = '<p>A: ' + (rep.a || []).join(', ') + '</p><p>MX:<br>';
+  for (const m of rep.mx || []) dns += m.pref + ' ' + m.host + ' → ' + (m.ips || []).join(', ') + '<br>';
+  $('dns').innerHTML = dns + '</p>';
+  $('whois').textContent = rep.whois;
+
+  for (const p of rep.probes || []) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    const where = p.proto === 'SMTP' ? p.host + ' ' + p.ip : p.ip;
+    row.innerHTML = '<span class="' + (p.open ? 'open' : 'closed') + '">' +
+      esc(where + ':' + p.port + ': ' + p.summary) + '</span>';
+    if (p.full) {
+      const btn = document.createElement('button');
+      btn.textContent = 'все заголовки';
+      const pre = document.createElement('pre');
+      pre.className = 'full';
+      pre.textContent = p.full;
+      btn.onclick = () => pre.style.display = pre.style.display === 'block' ? 'none' : 'block';
+      row.append(' ', btn, pre);
+    }
+    $(p.proto).append(row);
+  }
+}
+
+$('go').onclick = scan;
+$('domain').onkeydown = e => { if (e.key === 'Enter') scan(); };
+</script>
+</body>
+</html>
